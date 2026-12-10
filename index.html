@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEFINE AURA — Build the Life You Want</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0b0c10;
+      --hairline: rgba(255, 255, 255, 0.09);
+      --hairline-strong: rgba(255, 255, 255, 0.18);
+      --blue: #2563eb;
+      --blue-bright: #3b82f6;
+      --blue-soft: #93c5fd;
+      --red: #ef4444;
+      --text: #ffffff;
+      --muted: #8e95a5;
+      --dim: #5c6270;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100vh;
+      background: #000000;
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; }
+    .hidden-view { display: none !important; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; color: inherit; }
+
+    /* Landing Horizon Glow (Landing Only) */
+    .horizon-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: #000000;
+    }
+    .horizon-bg img {
+      position: absolute;
+      bottom: -8%;
+      left: 0;
+      width: 100%;
+      height: 70%;
+      object-fit: cover;
+      object-position: center bottom;
+      opacity: 0.42;
+      mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0) 100%);
+    }
+
+    /* Subtle Ambient Aura inside App */
+    .app-aura-glow {
+      position: fixed;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 760px;
+      height: 420px;
+      background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.16) 0%, rgba(37, 99, 235, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-layer {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .emblem-blend {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(96, 165, 250, 0.48));
+      display: block;
+    }
+
+    .raw-star-stamp {
+      width: 420px;
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 26px rgba(96, 165, 250, 0.45));
+      user-select: none;
+      display: block;
+    }
+
+    .blue-tick {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      margin-left: 5px;
+      vertical-align: -3px;
+      flex-shrink: 0;
+    }
+
+    /* Consumer Buttons */
+    .btn-primary {
+      background: #ffffff;
+      color: #000000;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 999px;
+      padding: 15px 30px;
+      transition: background 0.14s ease;
+    }
+    .btn-primary:hover { background: #e5e7eb; }
+
+    .btn-blue {
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 999px;
+      padding: 15px 30px;
+      transition: background 0.14s ease;
+    }
+    .btn-blue:hover { background: #3b82f6; }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: 999px;
+      padding: 14px 24px;
+      transition: background 0.14s ease;
+    }
+    .btn-soft:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .btn-ghost {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: color 0.14s ease;
+    }
+    .btn-ghost:hover { color: #ffffff; }
+
+    /* ================= LANDING PAGE (APPROVED EXACT) ================= */
+    .landing-header {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #ffffff;
+    }
+    .brand-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      font-size: 13px;
+      color: #ffffff;
+    }
+
+    .landing-main {
+      flex: 1;
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 40px 64px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: clamp(46px, 6vw, 76px);
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+    .text-ice {
+      background: linear-gradient(180deg, #ffffff 0%, #93c5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      margin-top: 22px;
+      font-size: clamp(20px, 2.2vw, 26px);
+      color: #cbd5e1;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub strong { color: #ffffff; font-weight: 700; }
+    .hero-sub .amp { color: #60a5fa; font-weight: 700; }
+    .hero-copy {
+      margin-top: 20px;
+      max-width: 530px;
+      font-size: 16px;
+      line-height: 1.65;
+      color: #94a3b8;
+    }
+    .hero-cta-wrap { margin-top: 34px; }
+    .hero-cta {
+      padding: 15px 46px;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: 0 0 40px rgba(59, 130, 246, 0.26);
+    }
+    .hero-visual {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    /* ================= CLEAN INPUTS ================= */
+    input, textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: #ffffff;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    input:focus, textarea:focus {
+      border-color: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    input::placeholder, textarea::placeholder { color: #64748b; }
+
+    .handle-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .handle-at {
+      position: absolute;
+      left: 16px;
+      color: #93c5fd;
+      font-size: 15px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+    .handle-wrap input { padding-left: 34px; }
+
+    /* ================= FAST 3-STEP PERSONALIZED SETUP ================= */
+    .ob-shell {
+      max-width: 500px;
+      width: 100%;
+      margin: auto;
+      padding: 40px 24px 64px;
+    }
+    .ob-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-top: 10px;
+    }
+    .ob-sub {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+      margin-top: 8px;
+    }
+    .ob-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .pill-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .choice-pill {
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid transparent;
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.14s ease;
+    }
+    .choice-pill:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+    .choice-pill.active {
+      background: rgba(37, 99, 235, 0.18);
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    /* ================= INSIDE APP (APPLE / OPAL / X SINGLE-COLUMN) ================= */
+    .app-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .app-topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .nav-pill {
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.14s ease;
+    }
+    .nav-pill:hover { color: #ffffff; }
+    .nav-pill.active { background: #ffffff; color: #000000; }
+
+    .status-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+    }
+    .status-chip.pro {
+      background: rgba(37, 99, 235, 0.18);
+      color: #93c5fd;
+    }
+
+    .canvas-col {
+      max-width: 640px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 22px 84px;
+    }
+
+    /* TODAY VIEW */
+    .day-hero {
+      text-align: center;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .day-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--blue-soft);
+      margin-bottom: 8px;
+    }
+    .day-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(42px, 7vw, 58px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .day-sub {
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .dot-sep {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--dim);
+    }
+
+    /* Timeline Bar */
+    .progress-track {
+      height: 5px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #60a5fa);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Today's Mission */
+    .mission-block {
+      padding: 32px 0;
+      text-align: center;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .mission-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue-soft);
+      margin-bottom: 12px;
+    }
+    .mission-headline {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(23px, 3.5vw, 30px);
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .mission-why {
+      margin-top: 10px;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 490px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 26px;
+      flex-wrap: wrap;
+    }
+
+    .quiet-links {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Clean Borderless Daily Standards (3 Personal Rules) */
+    .standards-section {
+      padding: 26px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .standards-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .standard-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 0;
+      cursor: pointer;
+      user-select: none;
+    }
+    .std-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid var(--hairline-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 11px;
+      color: transparent;
+      transition: all 0.14s ease;
+    }
+    .standard-row.done .std-check {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+    .standard-row.done .std-text {
+      color: var(--dim);
+      text-decoration: line-through;
+    }
+    .std-text {
+      font-size: 15px;
+      color: #e2e8f0;
+    }
+
+    /* Personal Reason Strip */
+    .reason-footer {
+      padding-top: 24px;
+      text-align: center;
+    }
+    .reason-quote {
+      font-size: 15px;
+      color: #cbd5e1;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    /* FULL-SCREEN IMMERSIVE FOCUS MODE */
+    .focus-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .focus-clock {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(72px, 14vw, 128px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin: 24px 0;
+    }
+    .focus-notice {
+      margin-top: 14px;
+      font-size: 14px;
+      color: #f87171;
+      font-weight: 500;
+    }
+
+    /* CLUB VIEW (X / STRAVA BORDERLESS SOCIAL FEED) */
+    .club-head {
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .club-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .club-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .leaders-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .leader-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 12.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .feed-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--hairline);
+      flex-wrap: wrap;
+    }
+
+    .post-row {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .avatar-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .avatar-circle.pro {
+      background: rgba(37, 99, 235, 0.22);
+      color: #93c5fd;
+    }
+    .post-body { flex: 1; min-width: 0; }
+    .post-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .post-text {
+      margin-top: 6px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    .post-foot {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mini-action {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.07);
+      color: #e2e8f0;
+    }
+    .mini-action:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+    .mini-action.push { background: rgba(239, 68, 68, 0.14); color: #fca5a5; }
+    .mini-action.push:hover { background: rgba(239, 68, 68, 0.24); }
+
+    /* JOURNEY VIEW */
+    .journey-stats {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--hairline);
+      flex-wrap: wrap;
+    }
+    .j-stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .j-stat-lbl { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    .phases-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .phase-item {
+      font-size: 12px;
+      color: var(--dim);
+    }
+    .phase-item.active { color: #ffffff; }
+    .phase-bar {
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      margin-bottom: 6px;
+    }
+    .phase-item.active .phase-bar { background: #3b82f6; }
+
+    .dots-30 {
+      display: grid;
+      grid-template-columns: repeat(15, 1fr);
+      gap: 10px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .day-dot {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .day-dot.win { background: #3b82f6; box-shadow: 0 0 10px rgba(59, 130, 246, 0.45); }
+    .day-dot.miss { background: #ef4444; }
+    .day-dot.today { outline: 2px solid #ffffff; outline-offset: 2px; }
+
+    .win-thumb {
+      max-height: 160px;
+      max-width: 100%;
+      border-radius: 10px;
+      margin-top: 10px;
+      display: block;
+    }
+
+    /* AURA CARD VIEW */
+    .aura-card-visual {
+      background: linear-gradient(145deg, #070a12 0%, #0d172e 55%, #040508 100%);
+      border: 1px solid rgba(147, 197, 253, 0.22);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .card-metrics {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* ================= ZERO-CLIPPING PAYWALL MODAL ================= */
+    .paywall-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 18px 20px;
+    }
+    .paywall-shell {
+      margin: auto;
+      width: 100%;
+      max-width: 860px;
+      background: #08090d;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 28px 32px;
+    }
+    .pw-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .pw-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .pw-close:hover { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+    .pw-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .pw-card {
+      text-align: left;
+      padding: 22px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 16px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pw-card.selected {
+      border-color: #3b82f6;
+      background: rgba(37, 99, 235, 0.09);
+      box-shadow: 0 0 0 1px #2563eb;
+    }
+    .pw-badge {
+      position: absolute;
+      top: -11px;
+      right: 18px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .pw-price {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 6px 0 4px;
+    }
+    .pw-list {
+      list-style: none;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13.5px;
+      color: #d1d5db;
+    }
+    .pw-list li { display: flex; gap: 9px; line-height: 1.4; }
+    .pw-check { color: #3b82f6; font-weight: 800; }
+    .pw-footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* CLEAN SHEET MODALS */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .sheet-card {
+      max-width: 460px;
+      width: 100%;
+      background: #0b0c10;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 20px;
+      padding: 28px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 99;
+      padding: 11px 20px;
+      background: #ffffff;
+      color: #000000;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (max-width: 820px) {
+      .landing-main, .pw-plans { grid-template-columns: 1fr; }
+      .hero-visual { justify-content: center; }
+      .raw-star-stamp { width: 290px; }
+      .landing-header { padding: 22px 24px; }
+      .paywall-shell { padding: 22px 18px; }
+      .nav-pill { padding: 7px 11px; font-size: 12px; }
+      .dots-30 { grid-template-columns: repeat(10, 1fr); }
+      .phases-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Landing Cobalt Silk Horizon (Landing Only) -->
+  <div id="landing-bg" class="horizon-bg">
+    <img src="assets/horizon.jpg" alt="" />
+  </div>
+
+  <!-- Subtle Top Glow inside App -->
+  <div id="app-aura-glow" class="app-aura-glow hidden-view"></div>
+
+  <!-- =========================================================
+       VIEW 1: APPROVED LANDING PAGE (EXACT)
+       ========================================================= -->
+  <div id="view-landing" class="app-layer">
+    <header class="landing-header">
+      <div class="brand-row">
+        <img src="assets/logo.png" alt="Define Aura" class="emblem-blend" />
+        <span class="brand-name">DEFINE AURA</span>
+      </div>
+      <button onclick="openPaywallFromJoin()" class="btn-primary" style="padding:10px 28px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;">
+        JOIN
+      </button>
+    </header>
+
+    <main class="landing-main">
+      <div>
+        <h1 class="hero-title">
+          Build the Life You<br />
+          <span class="text-ice">Want.</span>
+        </h1>
+        <p class="hero-sub">
+          Through <strong>Challenges</strong>, <strong>Pressure</strong> <span class="amp">&amp;</span> <strong>Limits</strong>.
+        </p>
+        <p class="hero-copy">
+          You don't lack opportunity—you lack consequences. Pick your timeline, lock into one real move every day for your craft, and grow alongside people chasing the same life.
+        </p>
+        <div class="hero-cta-wrap">
+          <button onclick="openPaywallFromJoin()" class="btn-primary hero-cta">
+            JOIN
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="assets/never-give-up-star.png" alt="Never Give Up" class="raw-star-stamp" />
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       VIEW 2: FAST 3-STEP PERSONALIZED SETUP (YOUR TIMELINE + YOUR CRAFT)
+       ========================================================= -->
+  <div id="view-onboarding" class="app-layer hidden-view">
+    <div class="ob-shell">
+      <div class="brand-row" style="margin-bottom:28px;">
+        <img src="assets/logo.png" alt="Define Aura" class="emblem-blend" />
+        <span class="brand-name">DEFINE AURA</span>
+      </div>
+
+      <!-- STEP 1: NAME & @HANDLE -->
+      <div id="ob-step-1">
+        <span style="font-size:13px;color:var(--blue-soft);font-weight:600;">Step 1 of 3</span>
+        <h2 class="ob-title">What should we call you?</h2>
+        <p class="ob-sub">This shows up in your Club and on your Aura Card.</p>
+        <div class="ob-stack">
+          <input id="inp-name" type="text" placeholder="Your name" />
+          <div class="handle-wrap">
+            <span class="handle-at">@</span>
+            <input id="inp-handle" type="text" placeholder="username" oninput="this.value=this.value.replace(/^@+/,'')" />
+          </div>
+          <button onclick="goObStep(2)" class="btn-primary" style="margin-top:8px;">Continue</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: GOAL & YOUR TIMELINE -->
+      <div id="ob-step-2" class="hidden-view">
+        <span style="font-size:13px;color:var(--blue-soft);font-weight:600;">Step 2 of 3</span>
+        <h2 class="ob-title">What life are you building?</h2>
+        <p class="ob-sub">Set your dream and choose your own deadline.</p>
+        <div class="ob-stack">
+          <div class="pill-choices" id="ob-goal-pills">
+            <button type="button" onclick="pickObGoal('Become a Millionaire', this)" class="choice-pill active">Become a Millionaire</button>
+            <button type="button" onclick="pickObGoal('Unbreakable Discipline', this)" class="choice-pill">Unbreakable Discipline</button>
+          </div>
+          <input id="inp-custom-goal" type="text" placeholder="Or type your own dream..." />
+
+          <div style="margin-top:6px;">
+            <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">Your timeline</div>
+            <div class="pill-choices" id="ob-days-pills">
+              <button type="button" onclick="pickObDays(30, this)" class="choice-pill">30 Days</button>
+              <button type="button" onclick="pickObDays(90, this)" class="choice-pill">90 Days</button>
+              <button type="button" onclick="pickObDays(180, this)" class="choice-pill active">6 Months (180d)</button>
+              <button type="button" onclick="pickObDays(365, this)" class="choice-pill">1 Year (365d)</button>
+            </div>
+            <input id="inp-custom-days" type="number" min="7" max="1000" placeholder="Or type custom days (e.g. 120)" style="margin-top:10px;" />
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:6px;">
+            <button onclick="goObStep(1)" class="btn-soft">Back</button>
+            <button onclick="goObStep(3)" class="btn-primary" style="flex:1;">Continue</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: YOUR CRAFT / PATH & WHY -->
+      <div id="ob-step-3" class="hidden-view">
+        <span style="font-size:13px;color:var(--blue-soft);font-weight:600;">Step 3 of 3</span>
+        <h2 class="ob-title">How are you getting there?</h2>
+        <p class="ob-sub">Everyone's path is different. Pick your craft so your daily missions actually fit your life.</p>
+        <div class="ob-stack">
+          <div class="pill-choices" id="ob-path-pills">
+            <button type="button" onclick="pickObPath('business', this)" class="choice-pill active">Business &amp; Sales</button>
+            <button type="button" onclick="pickObPath('tech', this)" class="choice-pill">Tech &amp; Building</button>
+            <button type="button" onclick="pickObPath('creator', this)" class="choice-pill">Content &amp; Creator</button>
+            <button type="button" onclick="pickObPath('trading', this)" class="choice-pill">Trading &amp; Markets</button>
+            <button type="button" onclick="pickObPath('study', this)" class="choice-pill">Study &amp; Career</button>
+            <button type="button" onclick="pickObPath('fitness', this)" class="choice-pill">Fitness &amp; Discipline</button>
+          </div>
+          <input id="inp-reason" type="text" placeholder="Why can't you quit? (e.g. My family is counting on me)" />
+          <div style="display:flex;gap:10px;margin-top:8px;">
+            <button onclick="goObStep(2)" class="btn-soft">Back</button>
+            <button onclick="completeSetup()" class="btn-blue" style="flex:1;">Start Day 1</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 3: MAIN APP — CLEAN, PERSONALIZED, ZERO AI-SLOP BOXES
+       ========================================================= -->
+  <div id="view-app" class="app-layer hidden-view">
+    <header class="app-topbar">
+      <div class="app-topbar-inner">
+        <button onclick="switchTab('today')" class="brand-row">
+          <img src="assets/logo.png" alt="Define Aura" class="emblem-blend" style="width:26px;height:26px;" />
+        </button>
+
+        <nav class="nav-pills">
+          <button id="nav-today" onclick="switchTab('today')" class="nav-pill active">Today</button>
+          <button id="nav-club" onclick="switchTab('club')" class="nav-pill">Club</button>
+          <button id="nav-journey" onclick="switchTab('journey')" class="nav-pill">Journey</button>
+          <button id="nav-card" onclick="switchTab('card')" class="nav-pill">Card</button>
+        </nav>
+
+        <button id="top-plan-btn" onclick="openPaywallModal()" class="status-chip">Upgrade</button>
+      </div>
+    </header>
+
+    <main class="canvas-col">
+      <!-- ==================== TAB 1: TODAY ==================== -->
+      <section id="tab-today">
+        <div class="day-hero">
+          <div class="day-meta">
+            <span id="hero-grade">Third Grade</span>
+            <span id="hero-tick"></span>
+          </div>
+          <div id="hero-day" class="day-number">Day 1 of 180</div>
+          <div class="day-sub">
+            <span id="hero-streak">0 day streak</span>
+            <span class="dot-sep"></span>
+            <span id="hero-days-left">180 days left</span>
+            <span class="dot-sep"></span>
+            <span id="hero-countdown">11h 42m left today</span>
+          </div>
+          <div class="progress-track" style="max-width:340px;margin:16px auto 0;">
+            <div id="hero-timeline-fill" class="progress-fill" style="width:2%;"></div>
+          </div>
+        </div>
+
+        <div class="mission-block">
+          <div id="mission-eyebrow" class="mission-eyebrow">Today's #1 Move · Tech &amp; Building</div>
+          <h1 id="mission-text" class="mission-headline">Ship one real feature or fix today and test it live before midnight.</h1>
+          <p id="mission-why" class="mission-why">Real builders measure days by what shipped, not how many tutorials they watched.</p>
+
+          <div class="action-row">
+            <button onclick="openFocusMode()" class="btn-primary">Start Focus</button>
+            <button id="btn-complete-day" onclick="openProofSheet()" class="btn-blue">I Did It — Post Proof</button>
+          </div>
+
+          <div class="quiet-links">
+            <button onclick="openEditMissionSheet()" class="btn-ghost" style="color:#ffffff;">Set my own move</button>
+            <button onclick="swapMission()" class="btn-ghost">Another idea</button>
+            <button onclick="openPathSheet()" class="btn-ghost">Change path</button>
+            <button onclick="openShareCheckSheet()" class="btn-ghost">Send to a friend</button>
+            <button onclick="openNotTodaySheet()" class="btn-ghost" style="color:#f87171;">Struggling today?</button>
+          </div>
+        </div>
+
+        <!-- PERSONAL DAILY STANDARDS (USER'S OWN 3 RULES) -->
+        <div class="standards-section">
+          <div class="standards-head">
+            <span style="font-size:13px;font-weight:600;color:var(--muted);">Your Daily Standards</span>
+            <button onclick="openEditStandardsSheet()" class="btn-ghost" style="padding:4px 8px;font-size:12px;">Edit rules</button>
+          </div>
+          <div id="standards-list"></div>
+        </div>
+
+        <div class="reason-footer">
+          <div style="font-size:12px;color:var(--dim);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.08em;">Your Reason</div>
+          <div id="today-reason" class="reason-quote">"My family is counting on me. Comfort is not an option."</div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: CLUB (WORLDWIDE SOCIAL FEED) ==================== -->
+      <section id="tab-club" class="hidden-view">
+        <div class="club-head">
+          <div class="club-top-row">
+            <div>
+              <h2 id="club-name-title" class="club-title">Millionaire Club</h2>
+              <div id="club-goal-sub" style="font-size:13px;color:var(--muted);margin-top:4px;">Weekly Club Goal · 384 of 500 wins</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button onclick="openClubSwitcherSheet()" class="mini-action">Switch Club</button>
+              <button onclick="copyClubInvite()" class="mini-action" style="background:rgba(37,99,235,0.2);color:#93c5fd;">Invite</button>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div id="club-progress-fill" class="progress-fill" style="width:76%;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--dim);">
+            <span>Every win you post moves the whole Club forward.</span>
+            <span id="club-your-wins" style="color:var(--blue-soft);">You: 0 wins</span>
+          </div>
+        </div>
+
+        <!-- CLEAN TOP BUILDERS STRIP -->
+        <div class="leaders-strip" id="club-leaders"></div>
+
+        <div class="feed-tabs">
+          <button onclick="setClubFilter('all')" id="cf-all" class="choice-pill active" style="padding:7px 14px;font-size:12px;">Everyone</button>
+          <button onclick="setClubFilter('mypath')" id="cf-mypath" class="choice-pill" style="padding:7px 14px;font-size:12px;">My Path</button>
+          <button onclick="setClubFilter('pro')" id="cf-pro" class="choice-pill" style="padding:7px 14px;font-size:12px;">Blue Tick</button>
+          <button onclick="setClubFilter('push')" id="cf-push" class="choice-pill" style="padding:7px 14px;font-size:12px;">Needs a Push</button>
+        </div>
+
+        <div id="club-feed"></div>
+      </section>
+
+      <!-- ==================== TAB 3: JOURNEY ==================== -->
+      <section id="tab-journey" class="hidden-view">
+        <div class="journey-stats">
+          <div>
+            <div id="j-streak" class="j-stat-num">0</div>
+            <div class="j-stat-lbl">Days unbroken</div>
+          </div>
+          <div>
+            <div id="j-wins" class="j-stat-num">0</div>
+            <div class="j-stat-lbl">Total wins</div>
+          </div>
+          <div>
+            <div id="j-focus" class="j-stat-num">0m</div>
+            <div class="j-stat-lbl">Deep focus</div>
+          </div>
+          <div>
+            <div id="j-grade" class="j-stat-num" style="font-size:22px;color:var(--blue-soft);">Third Grade</div>
+            <div id="j-grade-next" class="j-stat-lbl">7 days to Second Grade</div>
+          </div>
+        </div>
+
+        <!-- 4-PHASE TIMELINE ROADMAP -->
+        <div class="phases-row" id="phases-row"></div>
+
+        <!-- PATTERN INSIGHT -->
+        <div id="pattern-bar" style="padding:16px 0;border-bottom:1px solid var(--hairline);display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);flex-wrap:wrap;gap:8px;">
+          <span id="pattern-text">Clean streak — zero comfort slips logged.</span>
+          <button onclick="openTimelineSheet()" class="btn-ghost" style="padding:4px 10px;font-size:12px;color:var(--blue-soft);">Change timeline</button>
+        </div>
+
+        <div style="padding-top:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);">
+            <span>Last 30 Days</span>
+            <span>Blue = Won · Red = Chose Comfort</span>
+          </div>
+          <div id="dots-30" class="dots-30"></div>
+        </div>
+
+        <div style="padding-top:24px;">
+          <h3 class="font-display" style="font-size:18px;font-weight:700;margin-bottom:8px;">Your Story</h3>
+          <div id="journey-timeline"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: AURA CARD ==================== -->
+      <section id="tab-card" class="hidden-view">
+        <div class="aura-card-visual">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div class="brand-row">
+              <img src="assets/logo.png" alt="Define Aura" class="emblem-blend" style="width:26px;height:26px;" />
+              <span class="brand-name" style="font-size:12px;">DEFINE AURA</span>
+            </div>
+            <span id="card-status-pill" style="font-size:12px;font-weight:700;color:var(--blue-soft);">Third Grade</span>
+          </div>
+
+          <div style="margin-top:34px;">
+            <div style="display:flex;align-items:center;">
+              <span id="card-name" class="font-display" style="font-size:32px;font-weight:700;letter-spacing:-0.02em;">You</span>
+              <span id="card-tick"></span>
+            </div>
+            <div id="card-handle" style="font-size:14px;color:var(--muted);margin-top:4px;">@you · Millionaire Club</div>
+          </div>
+
+          <div style="margin-top:24px;">
+            <div id="card-path-label" style="font-size:12px;color:var(--dim);">Building · 180-Day Mission</div>
+            <div id="card-goal" style="font-size:17px;font-weight:600;margin-top:3px;">Become a Millionaire</div>
+          </div>
+
+          <div class="card-metrics">
+            <div>
+              <div style="font-size:12px;color:var(--dim);">Day</div>
+              <div id="card-day" class="font-display" style="font-size:20px;font-weight:700;margin-top:2px;">1 / 180</div>
+            </div>
+            <div>
+              <div style="font-size:12px;color:var(--dim);">Streak</div>
+              <div id="card-streak" class="font-display" style="font-size:20px;font-weight:700;margin-top:2px;">0d</div>
+            </div>
+            <div>
+              <div style="font-size:12px;color:var(--dim);">Focused</div>
+              <div id="card-focus" class="font-display" style="font-size:20px;font-weight:700;margin-top:2px;">0m</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row" style="margin-top:22px;">
+          <button onclick="downloadAuraCardPNG()" class="btn-primary" style="flex:1;">Download Aura Card</button>
+          <button onclick="openPaywallModal()" class="btn-soft">Get Blue Tick</button>
+        </div>
+
+        <div style="margin-top:36px;padding-top:26px;border-top:1px solid var(--hairline);display:flex;flex-direction:column;gap:14px;">
+          <h3 class="font-display" style="font-size:17px;font-weight:700;">Settings</h3>
+          <input id="set-goal" type="text" placeholder="Your main dream" />
+          <input id="set-days" type="number" min="7" max="1000" placeholder="Timeline in days (e.g. 180)" />
+          <input id="set-reason" type="text" placeholder="Your personal reason" />
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button onclick="saveSettings()" class="btn-soft" style="padding:11px 20px;font-size:13px;">Save changes</button>
+            <button onclick="demoAddWeek()" class="btn-ghost">Demo: +7 days</button>
+            <button onclick="resetApp()" class="btn-ghost" style="color:#f87171;">Reset app</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       FULL-SCREEN IMMERSIVE FOCUS MODE
+       ========================================================= -->
+  <div id="focus-overlay" class="focus-overlay hidden-view">
+    <div style="font-size:13px;color:var(--blue-soft);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;">Deep Focus</div>
+    <div id="focus-mission-display" class="font-display" style="font-size:22px;font-weight:600;max-width:520px;margin-top:12px;line-height:1.35;"></div>
+
+    <div id="focus-clock" class="focus-clock">25:00</div>
+
+    <div class="pill-choices" style="justify-content:center;margin-bottom:24px;">
+      <button onclick="setFocusDuration(25)" id="fd-25" class="choice-pill active">25 min</button>
+      <button onclick="setFocusDuration(45)" id="fd-45" class="choice-pill">45 min</button>
+      <button onclick="setFocusDuration(60)" id="fd-60" class="choice-pill">60 min</button>
+      <button onclick="setFocusDuration(90)" id="fd-90" class="choice-pill">90 min</button>
+    </div>
+
+    <div style="display:flex;gap:12px;">
+      <button id="focus-toggle-btn" onclick="toggleFocusTimer()" class="btn-primary">Start</button>
+      <button onclick="closeFocusMode()" class="btn-soft">Exit</button>
+    </div>
+
+    <div id="focus-leave-notice" class="focus-notice hidden-view"></div>
+    <div id="focus-reason-display" style="margin-top:34px;font-size:14px;color:var(--dim);max-width:440px;font-style:italic;"></div>
+  </div>
+
+  <!-- =========================================================
+       PAYWALL MODAL (TRIGGERED IMMEDIATELY ON JOIN — ZERO CLIPPING)
+       ========================================================= -->
+  <div id="modal-paywall" class="paywall-backdrop hidden-view">
+    <div class="paywall-shell">
+      <div class="pw-top">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--blue-soft);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px;">DEFINE AURA</div>
+          <h2 class="font-display" style="font-size:clamp(22px, 3vw, 30px);font-weight:700;letter-spacing:-0.02em;line-height:1.15;">
+            Stop choosing comfort. Start proving it every day.
+          </h2>
+          <p style="font-size:14px;color:var(--muted);margin-top:6px;">
+            Unlock your Special Grade Blue Tick, personalized daily challenges for your craft, and live Club pressure.
+          </p>
+        </div>
+        <button onclick="closePaywallModal()" class="pw-close">&times;</button>
+      </div>
+
+      <div class="pw-plans">
+        <button type="button" id="pw-monthly" onclick="selectPlan('monthly')" class="pw-card">
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--muted);">Monthly Pro</div>
+            <div class="pw-price">$4.99 <span style="font-size:15px;color:var(--muted);font-weight:500;">/ month</span></div>
+            <div style="font-size:13px;color:#94a3b8;">Cancel anytime.</div>
+            <ul class="pw-list">
+              <li><span class="pw-check">&#10003;</span><span><strong>Special Grade Blue Tick</strong> on your profile &amp; Aura Card</span></li>
+              <li><span class="pw-check">&#10003;</span><span><strong>Custom Timeline &amp; Craft Challenges</strong> until you make it</span></li>
+              <li><span class="pw-check">&#10003;</span><span><strong>Live Club Feed</strong> — grow with real builders worldwide</span></li>
+              <li><span class="pw-check">&#10003;</span><span><strong>Deep Focus Mode</strong> that catches tab distractions</span></li>
+            </ul>
+          </div>
+        </button>
+
+        <button type="button" id="pw-lifetime" onclick="selectPlan('lifetime')" class="pw-card selected">
+          <span class="pw-badge">Best Value · Pay Once</span>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--blue-soft);">Lifetime Founder</div>
+            <div class="pw-price">$49 <span style="font-size:15px;color:var(--blue-soft);font-weight:600;">one-time</span></div>
+            <div style="font-size:13px;color:var(--blue-soft);">Own it forever. Zero monthly bills.</div>
+            <ul class="pw-list">
+              <li><span class="pw-check">&#10003;</span><span><strong>Everything in Monthly Pro</strong> forever</span></li>
+              <li><span class="pw-check">&#10003;</span><span><strong>Permanent Founder Blue Tick</strong> &amp; Aura Card</span></li>
+              <li><span class="pw-check">&#10003;</span><span><strong>Create Unlimited Private Clubs</strong> with friends</span></li>
+              <li><span class="pw-check">&#10003;</span><span><strong>All future paths &amp; updates</strong> included forever</span></li>
+            </ul>
+          </div>
+        </button>
+      </div>
+
+      <div class="pw-footer">
+        <button onclick="continueFree()" class="btn-ghost" style="text-decoration:underline;">Continue free</button>
+        <button id="pw-cta" onclick="unlockSelectedPlan()" class="btn-primary" style="padding:14px 32px;">Unlock Lifetime — $49</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SHEETS ================= -->
+  <!-- POST PROOF SHEET -->
+  <div id="sheet-proof" class="sheet-backdrop hidden-view">
+    <div class="sheet-card">
+      <h3 class="font-display" style="font-size:22px;font-weight:700;">What did you get done today?</h3>
+      <p style="font-size:14px;color:var(--muted);margin-top:6px;">One honest line. Posts to your Story and moves your Club forward.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:18px;">
+        <textarea id="proof-text" rows="3" placeholder="What real progress did you make today?"></textarea>
+        <label style="display:block;padding:12px;border:1px dashed var(--hairline-strong);border-radius:12px;text-align:center;font-size:13px;color:var(--muted);cursor:pointer;">
+          <span id="proof-img-label">+ Add a screenshot or photo (optional)</span>
+          <input type="file" accept="image/*" style="display:none;" onchange="handleProofPhoto(event)" />
+        </label>
+        <img id="proof-img-preview" class="win-thumb hidden-view" alt="" />
+        <div style="display:flex;gap:10px;margin-top:6px;">
+          <button onclick="closeSheet('sheet-proof')" class="btn-soft">Cancel</button>
+          <button onclick="submitProof()" class="btn-blue" style="flex:1;">Post Win</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- "NOT TODAY." ANTI-QUIT SHEET -->
+  <div id="sheet-nottoday" class="sheet-backdrop hidden-view">
+    <div class="sheet-card" style="text-align:center;">
+      <div style="font-size:12px;font-weight:700;color:var(--blue-soft);letter-spacing:0.1em;text-transform:uppercase;">Pause for 5 seconds</div>
+      <h3 class="font-display" style="font-size:32px;font-weight:700;margin-top:8px;">Not today.</h3>
+      <p id="nottoday-reason" style="font-size:15px;color:#cbd5e1;margin-top:12px;line-height:1.55;"></p>
+      <p id="nottoday-days" style="font-size:13.5px;color:var(--muted);margin-top:8px;"></p>
+
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:22px;">
+        <button onclick="closeSheet('sheet-nottoday')" class="btn-primary">I'm Back Up — Let's Finish</button>
+        <div style="margin-top:8px;padding-top:14px;border-top:1px solid var(--hairline);">
+          <div style="font-size:12px;color:var(--dim);margin-bottom:8px;">Or honestly log what stopped you today:</div>
+          <div class="pill-choices" style="justify-content:center;">
+            <button onclick="admitComfort('Scrolling / Phone')" class="choice-pill" style="font-size:12px;color:#fca5a5;">Phone / Scrolling</button>
+            <button onclick="admitComfort('Felt Tired')" class="choice-pill" style="font-size:12px;color:#fca5a5;">Felt Tired</button>
+            <button onclick="admitComfort('Procrastinated')" class="choice-pill" style="font-size:12px;color:#fca5a5;">Procrastinated</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WRITE MY OWN MOVE SHEET -->
+  <div id="sheet-edit-mission" class="sheet-backdrop hidden-view">
+    <div class="sheet-card">
+      <h3 class="font-display" style="font-size:21px;font-weight:700;">Set today's #1 move</h3>
+      <p style="font-size:14px;color:var(--muted);margin-top:6px;">What is the one hard thing today that actually moves you closer to your goal?</p>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:16px;">
+        <textarea id="custom-mission-input" rows="3" placeholder="Write your exact move for today..."></textarea>
+        <div style="display:flex;gap:10px;">
+          <button onclick="closeSheet('sheet-edit-mission')" class="btn-soft">Cancel</button>
+          <button onclick="saveCustomMission()" class="btn-primary" style="flex:1;">Lock It In</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHANGE PATH SHEET -->
+  <div id="sheet-path" class="sheet-backdrop hidden-view">
+    <div class="sheet-card">
+      <h3 class="font-display" style="font-size:21px;font-weight:700;">Choose your path</h3>
+      <p style="font-size:14px;color:var(--muted);margin-top:6px;">Your daily mission ideas adapt to what you actually do.</p>
+      <div class="pill-choices" style="margin-top:18px;" id="sheet-path-pills"></div>
+      <button onclick="closeSheet('sheet-path')" class="btn-ghost" style="width:100%;margin-top:18px;">Close</button>
+    </div>
+  </div>
+
+  <!-- CHANGE TIMELINE SHEET -->
+  <div id="sheet-timeline" class="sheet-backdrop hidden-view">
+    <div class="sheet-card">
+      <h3 class="font-display" style="font-size:21px;font-weight:700;">Change your timeline</h3>
+      <p style="font-size:14px;color:var(--muted);margin-top:6px;">Pick how many days you are giving yourself to transform your life.</p>
+      <div class="pill-choices" style="margin-top:16px;">
+        <button onclick="setTimelineDays(30)" class="choice-pill">30 Days</button>
+        <button onclick="setTimelineDays(90)" class="choice-pill">90 Days</button>
+        <button onclick="setTimelineDays(180)" class="choice-pill">6 Months (180d)</button>
+        <button onclick="setTimelineDays(365)" class="choice-pill">1 Year (365d)</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px;">
+        <input id="sheet-custom-days" type="number" min="7" max="1000" placeholder="Custom days (e.g. 120)" />
+        <button onclick="saveCustomTimeline()" class="btn-blue" style="padding:12px 18px;">Save</button>
+      </div>
+      <button onclick="closeSheet('sheet-timeline')" class="btn-ghost" style="width:100%;margin-top:14px;">Close</button>
+    </div>
+  </div>
+
+  <!-- EDIT DAILY STANDARDS SHEET -->
+  <div id="sheet-standards" class="sheet-backdrop hidden-view">
+    <div class="sheet-card">
+      <h3 class="font-display" style="font-size:21px;font-weight:700;">Your 3 daily standards</h3>
+      <p style="font-size:14px;color:var(--muted);margin-top:6px;">Small rules you never break, no matter how you feel.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
+        <input id="std-inp-0" type="text" placeholder="Rule 1 (e.g. Zero scrolling before work)" />
+        <input id="std-inp-1" type="text" placeholder="Rule 2 (e.g. 2 hours deep work)" />
+        <input id="std-inp-2" type="text" placeholder="Rule 3 (e.g. Move my body 45 mins)" />
+        <div style="display:flex;gap:10px;margin-top:6px;">
+          <button onclick="closeSheet('sheet-standards')" class="btn-soft">Cancel</button>
+          <button onclick="saveStandards()" class="btn-primary" style="flex:1;">Save Rules</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLUB SWITCHER SHEET -->
+  <div id="sheet-clubs" class="sheet-backdrop hidden-view">
+    <div class="sheet-card">
+      <h3 class="font-display" style="font-size:21px;font-weight:700;">Your Clubs</h3>
+      <div id="club-switch-list" style="display:flex;flex-direction:column;gap:8px;margin-top:16px;"></div>
+      <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--hairline);">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">Start a private Club</div>
+        <div style="display:flex;gap:8px;">
+          <input id="new-club-input" type="text" placeholder="Club name" />
+          <button onclick="createClub()" class="btn-blue" style="padding:12px 18px;">Create</button>
+        </div>
+      </div>
+      <button onclick="closeSheet('sheet-clubs')" class="btn-ghost" style="width:100%;margin-top:14px;">Close</button>
+    </div>
+  </div>
+
+  <!-- SHARE WITH FRIEND SHEET -->
+  <div id="sheet-friend" class="sheet-backdrop hidden-view">
+    <div class="sheet-card">
+      <h3 class="font-display" style="font-size:21px;font-weight:700;">Put real eyes on your promise</h3>
+      <p style="font-size:14px;color:var(--muted);margin-top:6px;">Send this to a friend on WhatsApp or X so you can't quietly skip tonight.</p>
+      <textarea id="friend-msg-box" rows="4" readonly style="margin-top:14px;font-size:13px;"></textarea>
+      <div style="display:flex;gap:10px;margin-top:14px;">
+        <button onclick="closeSheet('sheet-friend')" class="btn-soft">Close</button>
+        <button onclick="copyFriendMsg()" class="btn-primary" style="flex:1;">Copy Message</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden-view"></div>
+  <canvas id="card-canvas" width="1080" height="620" style="display:none;"></canvas>
+
+  <script src="config.js"></script>
+  <script>
+    const STORE_KEY = 'define_aura_worldwide_v6';
+
+    const TICK_SVG = `<svg class="blue-tick" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#2563eb"/><path d="M8.5 12.4L10.8 14.7L15.8 9.5" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+    const PATH_LABELS = {
+      business: 'Business & Sales',
+      tech: 'Tech & Building',
+      creator: 'Content & Creator',
+      trading: 'Trading & Markets',
+      study: 'Study & Career',
+      fitness: 'Fitness & Discipline'
+    };
+
+    // Craft-specific missions — NEVER forces cold DMs on coders, students, creators, or traders!
+    const PATH_MISSIONS = {
+      business: [
+        { text: "Talk directly to 10 potential customers or refine and publish your paid offer today.", why: "Revenue comes from real conversations and live offers — not planning in private." },
+        { text: "Follow up with every warm lead you've been hesitating to message and ask for a clear yes or no.", why: "Speed and directness separate real founders from people who stay stuck." },
+        { text: "Fix the #1 bottleneck stopping people from buying from you and put it live tonight.", why: "One real improvement to your offer beats ten hours of passive research." }
+      ],
+      tech: [
+        { text: "Build, finish, and ship one real working feature or fix before midnight.", why: "Code sitting half-finished on localhost changes nothing. Shipping builds momentum." },
+        { text: "Spend 90 uninterrupted minutes solving the hardest technical problem you've been avoiding.", why: "Every breakthrough in your product is hiding behind the task you keep postponing." },
+        { text: "Put your build in front of 3 real users today and write down their blunt feedback.", why: "Real user truth in 10 minutes is worth more than a month of guessing." }
+      ],
+      creator: [
+        { text: "Script, record, and publish one high-conviction piece of content today — no overthinking.", why: "Consistency under pressure compounds faster than waiting for a viral idea." },
+        { text: "Study your top 3 performing posts, identify why they worked, and create a sharper version today.", why: "Top creators double down on signal instead of guessing blindly." },
+        { text: "Finish your hardest edit or shoot before opening any social feed today.", why: "Create before you consume — every single day." }
+      ],
+      trading: [
+        { text: "Backtest 20 clean setups and journal every entry, exit, and rule before the next session.", why: "Disciplined preparation removes emotional decisions when real money is on the line." },
+        { text: "Follow your exact risk plan today with zero revenge trades and write a 5-line post-session review.", why: "Protecting capital and respecting limits is what keeps you in the game." },
+        { text: "Review your last 10 losses, spot the #1 repeated mistake, and write one hard rule to eliminate it.", why: "Eliminating one bad habit pays more than hunting for a new indicator." }
+      ],
+      study: [
+        { text: "Complete 2 hours of deep active recall or timed practice problems with your phone in another room.", why: "Passive rereading feels safe; timed testing builds real mastery." },
+        { text: "Attack your weakest topic first today until you can explain it cleanly from memory.", why: "Avoiding your weak areas is the fastest way to stay average." },
+        { text: "Finish one full mock set or project milestone and grade yourself honestly tonight.", why: "Real measurement beats hopeful guessing." }
+      ],
+      fitness: [
+        { text: "Complete your hardest planned training session today and hit your nutrition target with zero excuses.", why: "Commanding your body builds the exact discipline required everywhere else." },
+        { text: "Wake up on time, train before comfort kicks in, and walk 10,000 steps before midnight.", why: "Small physical promises kept daily rewire how you see yourself." },
+        { text: "Zero junk food and zero late-night scrolling — protect tomorrow's energy tonight.", why: "High performance starts the night before." }
+      ]
+    };
+
+    const DEFAULT_CLUBS = [
+      { name: 'Millionaire Club', code: 'AURA-M100', goal: 500, current: 384 },
+      { name: 'Builders Club', code: 'AURA-BLD', goal: 300, current: 228 },
+      { name: 'Creators Club', code: 'AURA-CRT', goal: 250, current: 184 },
+      { name: '5AM Club', code: 'AURA-5AM', goal: 200, current: 149 }
+    ];
+
+    const DEFAULT_POSTS = [
+      { id: 'p1', name: 'Kabir Mehta', handle: '@kabir', path: 'business', club: 'Millionaire Club', pro: true, streak: 62, time: '14m ago', text: 'Closed a $1,800 retainer today and published our updated offer page.', respects: 19, slipping: false, pushed: false },
+      { id: 'p2', name: 'Rohan Nair', handle: '@rohan', path: 'tech', club: 'Builders Club', pro: true, streak: 34, time: '38m ago', text: 'Shipped v1.2 checkout flow and got 4 real users testing live.', respects: 14, slipping: false, pushed: false },
+      { id: 'p3', name: 'Zoya Khan', handle: '@zoya', path: 'creator', club: 'Creators Club', pro: true, streak: 51, time: '1h ago', text: 'Filmed, edited, and posted 2 short-form videos before 11 AM. Zero scrolling.', respects: 16, slipping: false, pushed: false },
+      { id: 'p4', name: 'Dev Sharma', handle: '@dev', path: 'business', club: 'Millionaire Club', pro: false, streak: 9, time: 'Hasn\'t posted yet', text: 'Still hasn\'t finished today\'s move. Give him a push before midnight.', respects: 0, slipping: true, pushed: false },
+      { id: 'p5', name: 'Arjun Patel', handle: '@arjun', path: 'trading', club: 'Millionaire Club', pro: true, streak: 27, time: '2h ago', text: 'Followed my exact risk rules, logged all 3 setups, closed green and walked away.', respects: 11, slipping: false, pushed: false }
+    ];
+
+    function make30Days() {
+      const a = [];
+      for (let i = 0; i < 30; i++) a.push(0);
+      return a;
+    }
+
+    const DEFAULT_STATE = {
+      onboarded: false,
+      plan: 'free',
+      selectedPlan: 'lifetime',
+      name: 'You',
+      handle: '@you',
+      goal: 'Become a Millionaire',
+      targetDays: 180,
+      path: 'business',
+      reason: 'My family is counting on me. Comfort is not an option.',
+      missionIdx: 0,
+      customMission: '',
+      standards: [
+        { text: 'Zero mindless scrolling before my #1 move', done: false },
+        { text: 'At least 90 minutes of deep focus today', done: false },
+        { text: 'Train or move my body for 45 minutes', done: false }
+      ],
+      streak: 0,
+      wins: 0,
+      focusMins: 0,
+      todayDone: false,
+      activeClub: 'Millionaire Club',
+      clubFilter: 'all',
+      clubs: DEFAULT_CLUBS,
+      posts: DEFAULT_POSTS,
+      days30: make30Days(),
+      story: [],
+      slips: [],
+      pendingPhoto: ''
+    };
+
+    let state = loadState();
+    let focusMinsSelected = 25;
+    let focusSecsLeft = 25 * 60;
+    let focusTimer = null;
+    let focusActive = false;
+    let tabLeaveCount = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function save() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden-view');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden-view'), 2600);
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function getGrade() {
+      if (state.streak >= 45 || state.plan === 'lifetime') return { name: 'Special Grade', next: 'Top 1% Status Unlocked' };
+      if (state.streak >= 21) return { name: 'First Grade', next: `${45 - state.streak} days to Special Grade` };
+      if (state.streak >= 7) return { name: 'Second Grade', next: `${21 - state.streak} days to First Grade` };
+      return { name: 'Third Grade', next: `${7 - state.streak} days to Second Grade` };
+    }
+
+    function hasBlueTick() {
+      return state.plan === 'monthly' || state.plan === 'lifetime' || state.streak >= 45;
+    }
+
+    function getCurrentMission() {
+      if (state.customMission) {
+        return { text: state.customMission, why: 'Your own promise for today. Finish it before midnight.' };
+      }
+      const list = PATH_MISSIONS[state.path] || PATH_MISSIONS.business;
+      return list[state.missionIdx % list.length];
+    }
+
+    /* ================= VIEWS & PAYWALL ================= */
+    function showView(v) {
+      document.getElementById('view-landing').classList.toggle('hidden-view', v !== 'landing');
+      document.getElementById('view-onboarding').classList.toggle('hidden-view', v !== 'onboarding');
+      document.getElementById('view-app').classList.toggle('hidden-view', v !== 'app');
+      document.getElementById('landing-bg').classList.toggle('hidden-view', v !== 'landing');
+      document.getElementById('app-aura-glow').classList.toggle('hidden-view', v !== 'app');
+    }
+
+    function openPaywallFromJoin() {
+      selectPlan('lifetime');
+      document.getElementById('modal-paywall').classList.remove('hidden-view');
+    }
+
+    function openPaywallModal() {
+      selectPlan(state.selectedPlan || 'lifetime');
+      document.getElementById('modal-paywall').classList.remove('hidden-view');
+    }
+
+    function closePaywallModal() {
+      document.getElementById('modal-paywall').classList.add('hidden-view');
+    }
+
+    function selectPlan(p) {
+      state.selectedPlan = p;
+      document.getElementById('pw-monthly').classList.toggle('selected', p === 'monthly');
+      document.getElementById('pw-lifetime').classList.toggle('selected', p === 'lifetime');
+      document.getElementById('pw-cta').textContent = p === 'lifetime' ? 'Unlock Lifetime — $49' : 'Start Monthly — $4.99/mo';
+    }
+
+    function unlockSelectedPlan() {
+      if (window.DEFINE_AURA_CONFIG) {
+        const url = state.selectedPlan === 'lifetime'
+          ? window.DEFINE_AURA_CONFIG.LIFETIME_CHECKOUT_URL
+          : window.DEFINE_AURA_CONFIG.MONTHLY_CHECKOUT_URL;
+        if (url && url.startsWith('http')) {
+          window.open(url, '_blank');
+          return;
+        }
+      }
+      state.plan = state.selectedPlan;
+      save();
+      closePaywallModal();
+      toast(state.plan === 'lifetime' ? 'Lifetime Founder + Blue Tick unlocked' : 'Pro + Blue Tick unlocked');
+      if (!state.onboarded) showView('onboarding');
+      else renderAll();
+    }
+
+    function continueFree() {
+      closePaywallModal();
+      if (!state.onboarded) showView('onboarding');
+      else renderAll();
+    }
+
+    /* ================= 3-STEP PERSONALIZED SETUP ================= */
+    function goObStep(n) {
+      if (n === 2) {
+        const nm = document.getElementById('inp-name').value.trim();
+        if (nm) state.name = nm;
+        const rawH = document.getElementById('inp-handle').value.trim().replace(/^@+/, '');
+        if (rawH) state.handle = '@' + rawH;
+        else state.handle = '@' + (state.name || 'you').toLowerCase().replace(/[^a-z0-9]/g, '');
+      }
+      if (n === 3) {
+        const cg = document.getElementById('inp-custom-goal').value.trim();
+        if (cg) state.goal = cg;
+        const cd = parseInt(document.getElementById('inp-custom-days').value, 10);
+        if (cd && cd >= 7 && cd <= 1000) state.targetDays = cd;
+      }
+      [1, 2, 3].forEach(i => document.getElementById('ob-step-' + i).classList.toggle('hidden-view', i !== n));
+    }
+
+    function pickObGoal(g, btn) {
+      state.goal = g;
+      document.querySelectorAll('#ob-goal-pills .choice-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function pickObDays(d, btn) {
+      state.targetDays = d;
+      document.getElementById('inp-custom-days').value = '';
+      document.querySelectorAll('#ob-days-pills .choice-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function pickObPath(p, btn) {
+      state.path = p;
+      document.querySelectorAll('#ob-path-pills .choice-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function completeSetup() {
+      const r = document.getElementById('inp-reason').value.trim();
+      if (r) state.reason = r;
+      state.onboarded = true;
+      save();
+      showView('app');
+      switchTab('today');
+      renderAll();
+      toast(`Day 1 of ${state.targetDays} started.`);
+    }
+
+    /* ================= TABS ================= */
+    function switchTab(t) {
+      ['today', 'club', 'journey', 'card'].forEach(id => {
+        document.getElementById('tab-' + id).classList.toggle('hidden-view', id !== t);
+        document.getElementById('nav-' + id).classList.toggle('active', id === t);
+      });
+      renderAll();
+    }
+
+    /* ================= TODAY ACTIONS ================= */
+    function swapMission() {
+      state.customMission = '';
+      state.missionIdx++;
+      save();
+      renderToday();
+    }
+
+    function openEditMissionSheet() {
+      document.getElementById('custom-mission-input').value = getCurrentMission().text;
+      document.getElementById('sheet-edit-mission').classList.remove('hidden-view');
+    }
+
+    function saveCustomMission() {
+      const v = document.getElementById('custom-mission-input').value.trim();
+      if (v) {
+        state.customMission = v;
+        save();
+        renderToday();
+        toast('Today\'s move updated');
+      }
+      closeSheet('sheet-edit-mission');
+    }
+
+    function openPathSheet() {
+      document.getElementById('sheet-path-pills').innerHTML = Object.entries(PATH_LABELS).map(([k, label]) => `
+        <button onclick="changePath('${k}')" class="choice-pill ${state.path === k ? 'active' : ''}">${label}</button>
+      `).join('');
+      document.getElementById('sheet-path').classList.remove('hidden-view');
+    }
+
+    function changePath(p) {
+      state.path = p;
+      state.customMission = '';
+      state.missionIdx = 0;
+      save();
+      closeSheet('sheet-path');
+      renderAll();
+      toast('Switched path to ' + PATH_LABELS[p]);
+    }
+
+    function openTimelineSheet() {
+      document.getElementById('sheet-custom-days').value = '';
+      document.getElementById('sheet-timeline').classList.remove('hidden-view');
+    }
+
+    function setTimelineDays(d) {
+      state.targetDays = d;
+      save();
+      closeSheet('sheet-timeline');
+      renderAll();
+      toast(`Timeline updated to ${d} days`);
+    }
+
+    function saveCustomTimeline() {
+      const d = parseInt(document.getElementById('sheet-custom-days').value, 10);
+      if (d && d >= 7 && d <= 1000) {
+        setTimelineDays(d);
+      } else {
+        toast('Enter between 7 and 1000 days');
+      }
+    }
+
+    function toggleStandard(idx) {
+      if (!state.standards[idx]) return;
+      state.standards[idx].done = !state.standards[idx].done;
+      save();
+      renderToday();
+    }
+
+    function openEditStandardsSheet() {
+      for (let i = 0; i < 3; i++) {
+        document.getElementById('std-inp-' + i).value = (state.standards[i] && state.standards[i].text) || '';
+      }
+      document.getElementById('sheet-standards').classList.remove('hidden-view');
+    }
+
+    function saveStandards() {
+      const updated = [];
+      for (let i = 0; i < 3; i++) {
+        const txt = document.getElementById('std-inp-' + i).value.trim();
+        if (txt) updated.push({ text: txt, done: (state.standards[i] && state.standards[i].done) || false });
+      }
+      if (updated.length > 0) state.standards = updated;
+      save();
+      closeSheet('sheet-standards');
+      renderToday();
+      toast('Daily standards updated');
+    }
+
+    function openProofSheet() {
+      state.pendingPhoto = '';
+      document.getElementById('proof-text').value = '';
+      document.getElementById('proof-img-preview').classList.add('hidden-view');
+      document.getElementById('proof-img-label').textContent = '+ Add a screenshot or photo (optional)';
+      document.getElementById('sheet-proof').classList.remove('hidden-view');
+    }
+
+    function handleProofPhoto(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        state.pendingPhoto = ev.target.result;
+        const img = document.getElementById('proof-img-preview');
+        img.src = state.pendingPhoto;
+        img.classList.remove('hidden-view');
+        document.getElementById('proof-img-label').textContent = 'Photo attached: ' + file.name;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function submitProof() {
+      const txt = document.getElementById('proof-text').value.trim();
+      if (!txt) { toast('Write one line about what you did'); return; }
+
+      const prevGrade = getGrade().name;
+      if (!state.todayDone) {
+        state.streak++;
+        state.todayDone = true;
+      }
+      state.wins++;
+      state.days30[29] = 1;
+
+      const nowStr = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+      state.story.unshift({
+        date: nowStr,
+        mission: getCurrentMission().text,
+        text: txt,
+        photo: state.pendingPhoto || ''
+      });
+
+      const club = state.clubs.find(c => c.name === state.activeClub);
+      if (club) club.current = Math.min(club.goal, club.current + 1);
+
+      state.posts.unshift({
+        id: 'u_' + Date.now(),
+        name: state.name,
+        handle: state.handle,
+        path: state.path,
+        club: state.activeClub,
+        pro: hasBlueTick(),
+        streak: state.streak,
+        time: 'Just now',
+        text: txt,
+        respects: 1,
+        slipping: false,
+        pushed: false
+      });
+
+      save();
+      closeSheet('sheet-proof');
+      renderAll();
+
+      const nextGrade = getGrade().name;
+      if (nextGrade !== prevGrade) toast('Promoted to ' + nextGrade + '!');
+      else toast(`Win posted · Day ${state.streak} of ${state.targetDays}`);
+    }
+
+    function openNotTodaySheet() {
+      const left = Math.max(0, state.targetDays - state.streak);
+      document.getElementById('nottoday-reason').textContent = `Remember why you started: "${state.reason}"`;
+      document.getElementById('nottoday-days').textContent = `You have ${left} days left on your ${state.targetDays}-day timeline. Don't trade your future for tonight's comfort.`;
+      document.getElementById('sheet-nottoday').classList.remove('hidden-view');
+    }
+
+    function admitComfort(reason) {
+      state.streak = 0;
+      state.todayDone = false;
+      state.days30[29] = -1;
+      state.slips.push(reason);
+      save();
+      closeSheet('sheet-nottoday');
+      renderAll();
+      toast('Logged honestly. Come back stronger tomorrow.');
+    }
+
+    function openShareCheckSheet() {
+      const dayNum = Math.min(state.targetDays, Math.max(1, state.streak + (state.todayDone ? 0 : 1)));
+      const m = getCurrentMission().text;
+      document.getElementById('friend-msg-box').value =
+        `Holding myself accountable on Define Aura (Day ${dayNum} of ${state.targetDays}):\nToday's move: "${m}"\nCheck in on me tonight — if I don't send proof before midnight, call me out.`;
+      document.getElementById('sheet-friend').classList.remove('hidden-view');
+    }
+
+    function copyFriendMsg() {
+      const txt = document.getElementById('friend-msg-box').value;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      closeSheet('sheet-friend');
+      toast('Copied — send it to a friend');
+    }
+
+    function closeSheet(id) {
+      document.getElementById(id).classList.add('hidden-view');
+    }
+
+    /* ================= FULL-SCREEN FOCUS MODE ================= */
+    function openFocusMode() {
+      tabLeaveCount = 0;
+      document.getElementById('focus-mission-display').textContent = getCurrentMission().text;
+      document.getElementById('focus-reason-display').textContent = `"${state.reason}"`;
+      document.getElementById('focus-leave-notice').classList.add('hidden-view');
+      updateFocusClock();
+      document.getElementById('focus-overlay').classList.remove('hidden-view');
+    }
+
+    function closeFocusMode() {
+      clearInterval(focusTimer);
+      focusActive = false;
+      document.getElementById('focus-toggle-btn').textContent = 'Start';
+      document.getElementById('focus-overlay').classList.add('hidden-view');
+    }
+
+    function setFocusDuration(m) {
+      if (focusActive) return;
+      focusMinsSelected = m;
+      focusSecsLeft = m * 60;
+      [25, 45, 60, 90].forEach(v => document.getElementById('fd-' + v).classList.toggle('active', v === m));
+      updateFocusClock();
+    }
+
+    function updateFocusClock() {
+      const m = String(Math.floor(focusSecsLeft / 60)).padStart(2, '0');
+      const s = String(focusSecsLeft % 60).padStart(2, '0');
+      document.getElementById('focus-clock').textContent = `${m}:${s}`;
+    }
+
+    function toggleFocusTimer() {
+      if (!focusActive) {
+        focusActive = true;
+        document.getElementById('focus-toggle-btn').textContent = 'Pause';
+        focusTimer = setInterval(() => {
+          if (focusSecsLeft > 0) {
+            focusSecsLeft--;
+            updateFocusClock();
+          } else {
+            clearInterval(focusTimer);
+            focusActive = false;
+            state.focusMins += focusMinsSelected;
+            save();
+            renderAll();
+            closeFocusMode();
+            toast(`Focus complete (+${focusMinsSelected}m). Post your proof!`);
+          }
+        }, 1000);
+      } else {
+        clearInterval(focusTimer);
+        focusActive = false;
+        document.getElementById('focus-toggle-btn').textContent = 'Resume';
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && focusActive) {
+        tabLeaveCount++;
+        const n = document.getElementById('focus-leave-notice');
+        n.textContent = `You left focus (${tabLeaveCount}x). Stay locked in until the timer ends.`;
+        n.classList.remove('hidden-view');
+      }
+    });
+
+    /* ================= CLUB ACTIONS ================= */
+    function setClubFilter(f) {
+      state.clubFilter = f;
+      renderClub();
+    }
+
+    function respectPost(id) {
+      const p = state.posts.find(x => x.id === id);
+      if (!p) return;
+      p.respects++;
+      save();
+      renderClub();
+    }
+
+    function pushMember(id) {
+      const p = state.posts.find(x => x.id === id);
+      if (!p) return;
+      p.pushed = true;
+      save();
+      renderClub();
+      toast('Push sent to ' + p.name);
+    }
+
+    function openClubSwitcherSheet() {
+      document.getElementById('club-switch-list').innerHTML = state.clubs.map(c => `
+        <button onclick="switchClub('${esc(c.name)}')" class="choice-pill ${c.name === state.activeClub ? 'active' : ''}" style="text-align:left;padding:12px 16px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;">
+          <span><strong>${esc(c.name)}</strong></span>
+          <span style="font-size:12px;color:var(--muted);">${c.current}/${c.goal}</span>
+        </button>
+      `).join('');
+      document.getElementById('sheet-clubs').classList.remove('hidden-view');
+    }
+
+    function switchClub(name) {
+      state.activeClub = name;
+      save();
+      closeSheet('sheet-clubs');
+      renderAll();
+      toast('Switched to ' + name);
+    }
+
+    function createClub() {
+      const inp = document.getElementById('new-club-input');
+      const name = inp.value.trim();
+      if (!name) return;
+      const code = 'AURA-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+      state.clubs.push({ name, code, goal: 100, current: 1 });
+      state.activeClub = name;
+      inp.value = '';
+      save();
+      closeSheet('sheet-clubs');
+      renderAll();
+      toast('Created ' + name + ' (' + code + ')');
+    }
+
+    function copyClubInvite() {
+      const club = state.clubs.find(c => c.name === state.activeClub) || state.clubs[0];
+      const msg = `Join me in ${club.name} on Define Aura (Code: ${club.code}). One real move every day until we win.`;
+      if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
+      toast('Invite copied (' + club.code + ')');
+    }
+
+    /* ================= CARD & SETTINGS ================= */
+    function saveSettings() {
+      const g = document.getElementById('set-goal').value.trim();
+      const d = parseInt(document.getElementById('set-days').value, 10);
+      const r = document.getElementById('set-reason').value.trim();
+      if (g) state.goal = g;
+      if (d && d >= 7 && d <= 1000) state.targetDays = d;
+      if (r) state.reason = r;
+      save();
+      renderAll();
+      toast('Saved');
+    }
+
+    function demoAddWeek() {
+      state.streak += 7;
+      state.wins += 7;
+      state.focusMins += 240;
+      for (let i = 23; i < 30; i++) state.days30[i] = 1;
+      save();
+      renderAll();
+      toast('Added +7 winning days');
+    }
+
+    function resetApp() {
+      localStorage.removeItem(STORE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      showView('landing');
+      toast('App reset');
+    }
+
+    function downloadAuraCardPNG() {
+      const c = document.getElementById('card-canvas');
+      const ctx = c.getContext('2d');
+      const W = 1080, H = 620;
+
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, '#05070d');
+      grad.addColorStop(0.55, '#0d172e');
+      grad.addColorStop(1, '#030407');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = 'rgba(147,197,253,0.28)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(24, 24, W - 48, H - 48);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 22px Inter, sans-serif';
+      ctx.fillText('DEFINE AURA', 64, 86);
+
+      const g = getGrade();
+      ctx.fillStyle = '#93c5fd';
+      ctx.font = '700 18px Inter, sans-serif';
+      ctx.fillText(state.plan === 'lifetime' ? 'Lifetime Founder' : g.name, W - 260, 86);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 56px Inter, sans-serif';
+      ctx.fillText(state.name, 64, 215);
+
+      if (hasBlueTick()) {
+        const w = ctx.measureText(state.name).width;
+        ctx.beginPath();
+        ctx.arc(64 + w + 28, 196, 16, 0, Math.PI * 2);
+        ctx.fillStyle = '#2563eb';
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(64 + w + 20, 196);
+        ctx.lineTo(64 + w + 26, 202);
+        ctx.lineTo(64 + w + 36, 190);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 22px Inter, sans-serif';
+      ctx.fillText(`${state.handle} · ${state.activeClub}`, 64, 256);
+
+      ctx.fillStyle = '#60a5fa';
+      ctx.font = '600 16px Inter, sans-serif';
+      ctx.fillText(`${PATH_LABELS[state.path]} · ${state.targetDays}-Day Mission`, 64, 336);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '600 28px Inter, sans-serif';
+      ctx.fillText(state.goal, 64, 374);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.beginPath();
+      ctx.moveTo(64, 434);
+      ctx.lineTo(W - 64, 434);
+      ctx.stroke();
+
+      const dayNum = Math.min(state.targetDays, Math.max(1, state.streak + (state.todayDone ? 0 : 1)));
+      const stats = [
+        ['Day', `${dayNum} / ${state.targetDays}`],
+        ['Streak', state.streak + ' days'],
+        ['Deep Focus', state.focusMins + ' mins'],
+        ['Level', g.name]
+      ];
+      stats.forEach((s, i) => {
+        const x = 64 + i * 245;
+        ctx.fillStyle = '#8e95a5';
+        ctx.font = '500 16px Inter, sans-serif';
+        ctx.fillText(s[0], x, 480);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 30px Inter, sans-serif';
+        ctx.fillText(s[1], x, 522);
+      });
+
+      const a = document.createElement('a');
+      a.download = 'define-aura-card.png';
+      a.href = c.toDataURL('image/png');
+      a.click();
+      toast('Aura Card downloaded');
+    }
+
+    /* ================= RENDERERS ================= */
+    function renderTopbar() {
+      const btn = document.getElementById('top-plan-btn');
+      if (state.plan === 'lifetime') {
+        btn.innerHTML = 'Founder' + TICK_SVG;
+        btn.className = 'status-chip pro';
+      } else if (state.plan === 'monthly') {
+        btn.innerHTML = 'Pro' + TICK_SVG;
+        btn.className = 'status-chip pro';
+      } else {
+        btn.textContent = 'Upgrade';
+        btn.className = 'status-chip';
+      }
+    }
+
+    function renderToday() {
+      const g = getGrade();
+      const dayNum = Math.min(state.targetDays, Math.max(1, state.streak + (state.todayDone ? 0 : 1)));
+      const left = Math.max(0, state.targetDays - state.streak);
+      const pct = Math.min(100, Math.max(2, Math.round((state.streak / state.targetDays) * 100)));
+
+      document.getElementById('hero-grade').textContent = g.name;
+      document.getElementById('hero-tick').innerHTML = hasBlueTick() ? TICK_SVG : '';
+      document.getElementById('hero-day').textContent = `Day ${dayNum} of ${state.targetDays}`;
+      document.getElementById('hero-streak').textContent = `${state.streak} day streak`;
+      document.getElementById('hero-days-left').textContent = `${left} days left`;
+      document.getElementById('hero-timeline-fill').style.width = pct + '%';
+
+      const m = getCurrentMission();
+      document.getElementById('mission-eyebrow').textContent = `Today's #1 Move · ${PATH_LABELS[state.path] || 'Your Path'}`;
+      document.getElementById('mission-text').textContent = m.text;
+      document.getElementById('mission-why').textContent = m.why;
+      document.getElementById('today-reason').textContent = `"${state.reason}"`;
+
+      document.getElementById('btn-complete-day').textContent = state.todayDone ? 'Done Today · Add Another Win' : 'I Did It — Post Proof';
+
+      document.getElementById('standards-list').innerHTML = state.standards.map((s, i) => `
+        <div onclick="toggleStandard(${i})" class="standard-row ${s.done ? 'done' : ''}">
+          <div class="std-check">&#10003;</div>
+          <div class="std-text">${esc(s.text)}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderClub() {
+      const club = state.clubs.find(c => c.name === state.activeClub) || state.clubs[0];
+      document.getElementById('club-name-title').textContent = club.name;
+      document.getElementById('club-goal-sub').textContent = `Weekly Club Goal · ${club.current} of ${club.goal} wins`;
+      document.getElementById('club-progress-fill').style.width = Math.min(100, Math.round((club.current / club.goal) * 100)) + '%';
+      document.getElementById('club-your-wins').textContent = `You: ${state.wins} wins`;
+
+      // Top Builders Strip
+      const top = [...state.posts].filter(p => !p.slipping).sort((a, b) => b.streak - a.streak).slice(0, 4);
+      document.getElementById('club-leaders').innerHTML = top.map((p, idx) => `
+        <div class="leader-pill">
+          <span style="color:var(--blue-soft);font-weight:700;">#${idx + 1}</span>
+          <span>${esc(p.name)}${p.pro ? TICK_SVG : ''}</span>
+          <span style="color:var(--muted);">${p.streak}d</span>
+        </div>
+      `).join('');
+
+      ['all', 'mypath', 'pro', 'push'].forEach(f => {
+        document.getElementById('cf-' + f).classList.toggle('active', state.clubFilter === f);
+      });
+
+      const list = state.posts.filter(p => {
+        if (state.clubFilter === 'mypath') return p.path === state.path;
+        if (state.clubFilter === 'pro') return p.pro;
+        if (state.clubFilter === 'push') return p.slipping;
+        return true;
+      });
+
+      document.getElementById('club-feed').innerHTML = list.length === 0
+        ? `<p style="font-size:14px;color:var(--muted);padding:24px 0;">No posts in this filter yet. Be the first to post today's win.</p>`
+        : list.map(p => `
+        <div class="post-row">
+          <div class="avatar-circle ${p.pro ? 'pro' : ''}">${esc(p.name.charAt(0).toUpperCase())}</div>
+          <div class="post-body">
+            <div class="post-head">
+              <div>
+                <strong style="font-size:15px;">${esc(p.name)}</strong>${p.pro ? TICK_SVG : ''}
+                <span style="font-size:13px;color:var(--muted);margin-left:6px;">${esc(p.handle)} · ${p.streak}d streak</span>
+              </div>
+              <span style="font-size:12px;color:var(--dim);">${esc(p.time)}</span>
+            </div>
+            <div class="post-text">${esc(p.text)}</div>
+            <div class="post-foot">
+              <span style="font-size:12px;color:var(--dim);">${esc(PATH_LABELS[p.path] || p.club)}</span>
+              ${p.slipping
+                ? `<button onclick="pushMember('${p.id}')" class="mini-action push">${p.pushed ? 'Pushed' : 'Send Push'}</button>`
+                : `<button onclick="respectPost('${p.id}')" class="mini-action">Respect · ${p.respects}</button>`
+              }
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderJourney() {
+      const g = getGrade();
+      document.getElementById('j-streak').textContent = String(state.streak);
+      document.getElementById('j-wins').textContent = String(state.wins);
+      document.getElementById('j-focus').textContent = state.focusMins >= 60 ? `${Math.round(state.focusMins / 60)}h` : `${state.focusMins}m`;
+      document.getElementById('j-grade').textContent = g.name;
+      document.getElementById('j-grade-next').textContent = g.next;
+
+      // 4-Phase Roadmap tailored to targetDays
+      const q = Math.round(state.targetDays / 4);
+      const phases = [
+        { name: 'Foundation', range: `Day 1–${q}`, done: state.streak >= 0 },
+        { name: 'Momentum', range: `Day ${q + 1}–${q * 2}`, done: state.streak >= q },
+        { name: 'Breakthrough', range: `Day ${q * 2 + 1}–${q * 3}`, done: state.streak >= q * 2 },
+        { name: 'Finish Line', range: `Day ${q * 3 + 1}–${state.targetDays}`, done: state.streak >= q * 3 }
+      ];
+      document.getElementById('phases-row').innerHTML = phases.map(ph => `
+        <div class="phase-item ${ph.done ? 'active' : ''}">
+          <div class="phase-bar"></div>
+          <div style="font-weight:600;">${ph.name}</div>
+          <div style="font-size:11px;color:var(--dim);margin-top:2px;">${ph.range}</div>
+        </div>
+      `).join('');
+
+      if (state.slips.length > 0) {
+        const freq = {};
+        state.slips.forEach(s => { freq[s] = (freq[s] || 0) + 1; });
+        const topSlip = Object.entries(freq).sort((a, b) => b[1] - a[1])[0][0];
+        document.getElementById('pattern-text').textContent = `Top pattern to watch: ${topSlip} (${state.slips.length} slip${state.slips.length > 1 ? 's' : ''}).`;
+      } else {
+        document.getElementById('pattern-text').textContent = `Your ${state.targetDays}-day timeline is active · Zero comfort slips.`;
+      }
+
+      document.getElementById('dots-30').innerHTML = state.days30.map((v, i) => {
+        let cls = 'day-dot';
+        if (v === 1) cls += ' win';
+        else if (v === -1) cls += ' miss';
+        if (i === 29) cls += ' today';
+        return `<div class="${cls}"></div>`;
+      }).join('');
+
+      document.getElementById('journey-timeline').innerHTML = state.story.length === 0
+        ? `<p style="font-size:14px;color:var(--muted);padding:16px 0;">Your wins will appear here like a daily journal. Finish today's move to write Chapter 1.</p>`
+        : state.story.map(item => `
+          <div class="post-row" style="padding:18px 0;">
+            <div style="font-size:12px;color:var(--blue-soft);font-weight:600;width:54px;flex-shrink:0;padding-top:2px;">${esc(item.date)}</div>
+            <div class="post-body">
+              <div style="font-size:15px;color:#ffffff;line-height:1.5;">${esc(item.text)}</div>
+              <div style="font-size:12px;color:var(--dim);margin-top:4px;">Move: ${esc(item.mission)}</div>
+              ${item.photo ? `<img src="${item.photo}" class="win-thumb" alt="Win photo" />` : ''}
+            </div>
+          </div>
+        `).join('');
+    }
+
+    function renderCard() {
+      const g = getGrade();
+      const dayNum = Math.min(state.targetDays, Math.max(1, state.streak + (state.todayDone ? 0 : 1)));
+      document.getElementById('card-status-pill').textContent = state.plan === 'lifetime' ? 'Lifetime Founder' : g.name;
+      document.getElementById('card-name').textContent = state.name;
+      document.getElementById('card-tick').innerHTML = hasBlueTick() ? TICK_SVG : '';
+      document.getElementById('card-handle').textContent = `${state.handle} · ${state.activeClub}`;
+      document.getElementById('card-path-label').textContent = `${PATH_LABELS[state.path]} · ${state.targetDays}-Day Mission`;
+      document.getElementById('card-goal').textContent = state.goal;
+      document.getElementById('card-day').textContent = `${dayNum} / ${state.targetDays}`;
+      document.getElementById('card-streak').textContent = `${state.streak}d`;
+      document.getElementById('card-focus').textContent = `${state.focusMins}m`;
+
+      document.getElementById('set-goal').value = state.goal;
+      document.getElementById('set-days').value = state.targetDays;
+      document.getElementById('set-reason').value = state.reason;
+    }
+
+    function renderAll() {
+      renderTopbar();
+      renderToday();
+      renderClub();
+      renderJourney();
+      renderCard();
+    }
+
+    /* ================= LIVE MIDNIGHT COUNTDOWN ================= */
+    function updateCountdown() {
+      const now = new Date();
+      const mid = new Date(now);
+      mid.setHours(24, 0, 0, 0);
+      const minsTotal = Math.max(0, Math.floor((mid - now) / 60000));
+      const h = Math.floor(minsTotal / 60);
+      const m = minsTotal % 60;
+      const el = document.getElementById('hero-countdown');
+      if (el) el.textContent = `${h}h ${m}m left today`;
+    }
+    setInterval(updateCountdown, 30000);
+    updateCountdown();
+
+    if (state.onboarded) {
+      showView('app');
+      renderAll();
+    } else {
+      showView('landing');
+    }
+  </script>
+</body>
+</html>
