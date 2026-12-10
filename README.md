@@ -10,23 +10,13 @@ Build the Life You Want — Through Challenges, Pressure & Limits.
 - `api/webhook.js` — Vercel payment webhook endpoint
 
 ## Configuration
-Copy the four public values from `.env.example` into `config.js` and set them in Vercel as needed. The static page reads `config.js` directly; it does not load `.env` files. Set `SUPABASE_SERVICE_ROLE_KEY` and a random `WEBHOOK_SECRET` of at least 32 characters only as server-side Vercel environment variables. Never put either secret in `config.js`.
+Copy the four public values from `.env.example` into `config.js`; the static page reads that file directly and does not load `.env` files. Set the server-only values from `.env.example` in Vercel. Never expose `SUPABASE_SERVICE_ROLE_KEY` or `DODO_PAYMENTS_WEBHOOK_KEY` in `config.js`.
 
-Apply `supabase-schema.sql` to your Supabase project. Configure the payment provider to POST this normalized JSON to `/api/webhook` with `Authorization: Bearer <WEBHOOK_SECRET>`:
+Create a recurring `$4.99/month` product and a `$49` one-time product in Dodo Payments. Put their hosted payment URLs in `MONTHLY_CHECKOUT_URL` and `LIFETIME_CHECKOUT_URL` in `config.js`. Set their product IDs as `DODO_MONTHLY_PRODUCT_ID` and `DODO_LIFETIME_PRODUCT_ID` in Vercel.
 
-```json
-{
-	"event_id": "provider-event-id",
-	"type": "payment.succeeded",
-	"data": {
-		"status": "paid",
-		"user_id": "Supabase-auth-user-UUID",
-		"plan": "monthly"
-	}
-}
-```
+Apply `supabase-schema.sql`, then add `https://<your-vercel-domain>/api/webhook` under **Developer → Webhooks** in Dodo Payments and subscribe it to `payment.succeeded`. Copy that endpoint's signing secret to `DODO_PAYMENTS_WEBHOOK_KEY`. The handler verifies Dodo's Standard Webhooks signature on the raw request body and maps the signed product ID to the plan before updating `profiles.plan` and `profiles.blue_tick`.
 
-Use `lifetime` for the Lifetime plan. The provider must supply the matching Supabase auth user UUID and support the documented authorization header and payload, directly or through a webhook adapter. The endpoint updates `profiles.plan` and sets `profiles.blue_tick` to `true` using the server-only service role key.
+The signed payment payload must include `data.metadata.user_id` with the matching Supabase auth UUID. This frontend currently has no Supabase authentication or profile creation, so real per-user fulfillment is not complete until an authenticated user ID is attached to each checkout and its profile exists. Do not accept a user ID or plan from an unauthenticated browser as proof of purchase.
 
 Serve the static page locally with `npx serve .`; deploy the project to Vercel for `/api/webhook`.
 
