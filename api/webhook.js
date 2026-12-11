@@ -87,7 +87,44 @@ module.exports = async function webhook(req, res) {
     return sendJson(res, 400, { error: 'Invalid JSON body' });
   }
 
-  if (!event || event.type !== 'payment.succeeded') {
+  if (!event || !event.data) {
+    return sendJson(res, 200, { received: true, ignored: true });
+  }
+
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!supabaseUrl || !serviceRoleKey) {
+    return sendJson(res, 500, { error: 'Supabase is not configured' });
+  }
+
+  if (['subscription.on_hold', 'subscription.expired', 'subscription.failed'].includes(event.type)) {
+    const subscriptionId = event.data.subscription_id;
+    if (typeof subscriptionId !== 'string' || !subscriptionId) {
+      return sendJson(res, 400, { error: 'Subscription event is missing its subscription ID' });
+    }
+
+    try {
+      const profilesUrl = new URL('/rest/v1/profiles', supabaseUrl);
+      profilesUrl.searchParams.set('subscription_id', `eq.${subscriptionId}`);
+      profilesUrl.searchParams.set('plan', 'eq.monthly');
+      const response = await fetch(profilesUrl, {
+        method: 'PATCH',
+        headers: {
+          apikey: serviceRoleKey,
+          Authorization: `Bearer ${serviceRoleKey}`,
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal'
+        },
+        body: JSON.stringify({ plan: 'free', blue_tick: false, subscription_id: null })
+      });
+      if (!response.ok) return sendJson(res, 502, { error: 'Subscription update failed' });
+      return sendJson(res, 200, { received: true });
+    } catch {
+      return sendJson(res, 502, { error: 'Subscription update failed' });
+    }
+  }
+
+  if (event.type !== 'payment.succeeded') {
     return sendJson(res, 200, { received: true, ignored: true });
   }
 
@@ -110,12 +147,6 @@ module.exports = async function webhook(req, res) {
     return sendJson(res, 400, { error: 'Payment product does not match one configured plan' });
   }
 
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!supabaseUrl || !serviceRoleKey) {
-    return sendJson(res, 500, { error: 'Supabase is not configured' });
-  }
-
   let profilesUrl;
   try {
     profilesUrl = new URL('/rest/v1/profiles', supabaseUrl);
@@ -133,7 +164,11 @@ module.exports = async function webhook(req, res) {
         'Content-Type': 'application/json',
         Prefer: 'return=representation'
       },
-      body: JSON.stringify({ plan: isLifetime ? 'lifetime' : 'monthly', blue_tick: true })
+      body: JSON.stringify({
+        plan: isLifetime ? 'lifetime' : 'monthly',
+        blue_tick: true,
+        subscription_id: isMonthly && typeof data.subscription_id === 'string' ? data.subscription_id : null
+      })
     });
 
     if (!response.ok) return sendJson(res, 502, { error: 'Profile update failed' });
